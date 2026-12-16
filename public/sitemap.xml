@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>/src/assets/images/hero_emirati_abaya_1797420346582.jpg</image:loc>
+      <image:title>هاجَر للعباية الإماراتية — تشكيلة العبايات الخليجية الفاخرة في مصر</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>/?abaya=bisht-alain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>/src/assets/images/abaya_bisht_alain_1797420345956.jpg</image:loc>
+      <image:title>عباية بشت العين الحريرية — ندى كوري وتطريز زري ذهبي</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>/?abaya=cloche-sadu</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>/src/assets/images/abaya_cloche_sadu_1797420347776.jpg</image:loc>
+      <image:title>عباية كلوش السدو الملكي — كريب ملكي فاخر</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>/?abaya=linen-liwa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>/src/assets/images/abaya_linen_liwa_1797420347190.jpg</image:loc>
+      <image:title>عباية ليوا الكتانية الصيفية — كتان طبيعي ناعم</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>/?abaya=velvet-dubai</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>/src/assets/images/abaya_velvet_dubai_1797420348515.jpg</image:loc>
+      <image:title>عباية سهرة دبي المخملية — مخمل حريري وأورجانزا</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>/?abaya=kimono-jumeirah</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>/src/assets/images/abaya_kimono_jumeirah_1797420348967.jpg</image:loc>
+      <image:title>عباية كيمونو جميرا المطرّزة — حرير ندى لامع</image:title>
+    </image:image>
+  </url>
+</urlset>

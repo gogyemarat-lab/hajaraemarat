@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Emirati or Gulf Abaya catalog product with discount and gallery links.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitleAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryLabelAr": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "fabricAr": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "craftNoteAr": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "priceAed": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 5, "maxLength": 250000 },
+        "images": { "type": "array" },
+        "inStock": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleAr", "subtitleAr", "category", "categoryLabelAr", "fabricAr", "craftNoteAr", "priceAed", "imageUrl", "inStock", "isPublished", "sortOrder", "updatedAt"]
+    },
+    "ProductGalleryImage": {
+      "title": "ProductGalleryImage",
+      "description": "Additional photo in an Abaya's multi-image gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageData": { "type": "string", "minLength": 5, "maxLength": 350000 },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "imageData", "sortOrder", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront watermark and contact number configuration.",
+      "type": "object",
+      "properties": {
+        "watermarkEnabled": { "type": "boolean" },
+        "watermarkBrand": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "contactType": { "type": "string", "enum": ["whatsapp", "call", "both"] },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "callNumber": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["watermarkEnabled", "watermarkBrand", "contactType", "whatsappNumber", "callNumber", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII for a registered shopper (shipping details).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "emirate": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "emirate", "address", "updatedAt"]
+    },
+    "BagItem": {
+      "title": "BagItem",
+      "description": "Custom-tailored Abaya item stored in a user's shopping bag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "priceAed": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 5, "maxLength": 250000 },
+        "lengthInch": { "type": "string", "enum": ["50", "52", "54", "56", "58", "60"] },
+        "cutStyle": { "type": "string", "enum": ["مقفلة بطقطق", "مفتوحة بالكامل", "بشت واسعة"] },
+        "includeSheila": { "type": "boolean" },
+        "quantity": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "titleAr", "priceAed", "imageUrl", "lengthInch", "cutStyle", "includeSheila", "quantity", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved favorite Abaya for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed in Hajar Emirati Abayas store.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "emirate": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "card"] },
+        "status": { "type": "string", "enum": ["pending", "tailoring", "shipped", "delivered", "cancelled"] },
+        "subtotalAed": { "type": "number" },
+        "shippingAed": { "type": "number" },
+        "totalAed": { "type": "number" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerPhone", "emirate", "address", "paymentMethod", "status", "subtotalAed", "shippingAed", "totalAed", "items", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Abaya storefront category managed by store admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "labelAr": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "labelAr", "sortOrder", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Published Emirati Abaya catalog items managed by store admin."
+    },
+    "/products/{productId}/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/ProductGalleryImage" },
+      "description": "Additional Abaya gallery images."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront watermark and contact number settings managed by admin."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private customer shipping details isolated from public paths."
+    },
+    "/users/{userId}/bag/{itemId}": {
+      "schema": { "$ref": "#/entities/BagItem" },
+      "description": "User's persistent custom Abaya shopping bag items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User's saved favorite Abayas."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with bounded line items and atelier fulfillment status."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Custom and default Abaya categories managed by store admin."
+    }
+  }
+}

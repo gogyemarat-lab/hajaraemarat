@@ -1,0 +1,6 @@
+{
+  "name": "هاجَر للعباية الإماراتية",
+  "description": "دار أزياء ومتجر إلكتروني للعبايات الإماراتية والخليجية الفاخرة بتفصيل يدوي حسب الطلب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
